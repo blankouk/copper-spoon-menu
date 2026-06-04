@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Copper Spoon — Neighborhood Kitchen & Bar</title>
+<meta name="description" content="The Copper Spoon — a neighborhood kitchen & bar on East Burnside, Portland. Seasonal menu, craft cocktails, and patio dining. Est. 2014.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7;
+    --paper:#fbf7ef;
+    --ink:#2e2620;
+    --muted:#6b6054;
+    --line:#d8cdb8;
+    --copper:#a9663f;
+    --copper-dark:#8a4f2e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+
+  /* top bar */
+  .topbar{
+    background:var(--copper-dark);color:#f6e8db;
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    text-align:center;padding:7px 16px;font-weight:400;
+  }
+
+  /* nav */
+  nav{
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(246,241,231,.92);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:10;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.02em}
+  .brand span{color:var(--copper)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{
+    color:var(--ink);text-decoration:none;font-size:.78rem;
+    letter-spacing:.14em;text-transform:uppercase;
+    padding:4px 0;border-bottom:1px solid transparent;transition:.2s;
+  }
+  .nav-links a:hover{border-color:var(--copper)}
+  .nav-burger{
+    display:none;flex-direction:column;gap:5px;
+    background:none;border:none;cursor:pointer;padding:6px;
+  }
+  .nav-burger span{display:block;width:22px;height:2px;background:var(--ink);transition:.25s}
+  .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-burger.open span:nth-child(2){opacity:0}
+  .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .nav-burger{display:flex}
+  }
+  .nav-mobile{
+    display:none;flex-direction:column;
+    border-top:1px solid var(--line);padding:10px 24px 14px;
+  }
+  @media(max-width:640px){.nav-mobile.open{display:flex}}
+  .nav-mobile a{
+    color:var(--ink);text-decoration:none;font-size:.82rem;
+    letter-spacing:.14em;text-transform:uppercase;
+    padding:10px 0;border-bottom:1px solid var(--line);
+  }
+  .nav-mobile a:last-child{border-bottom:none}
+
+  /* hero */
+  .hero{text-align:center;padding:68px 24px 52px}
+  .hero .est{
+    font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--copper);margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(2.8rem,8vw,4.6rem);font-weight:600;line-height:1;letter-spacing:.01em}
+  .hero .tag{font-style:italic;font-size:1.25rem;color:var(--muted);margin-top:14px;font-family:'Cormorant Garamond',serif}
+  .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px auto 0;max-width:240px;color:var(--copper)}
+  .rule::before,.rule::after{content:"";height:1px;background:var(--line);flex:1}
+
+  /* menu */
+  .menu{padding:24px 0 40px}
+  .section{margin-bottom:52px}
+  .section-head{text-align:center;margin-bottom:30px}
+  .section-head h2{font-size:2rem;font-weight:500;letter-spacing:.03em}
+  .section-head p{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-top:4px}
+
+  .item{
+    display:flex;justify-content:space-between;gap:16px;
+    padding:14px 0;border-bottom:1px dotted var(--line);
+  }
+  .item:last-child{border-bottom:none}
+  .item-name{font-family:'Cormorant Garamond',serif;font-size:1.32rem;font-weight:500}
+  .item-desc{font-size:.86rem;color:var(--muted);margin-top:2px;max-width:540px}
+  .item-price{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500;white-space:nowrap;color:var(--copper-dark)}
+  .v{font-size:.62rem;letter-spacing:.1em;border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:var(--muted);vertical-align:middle;margin-left:7px;text-transform:uppercase}
+
+  /* split two-column on wide */
+  .columns{display:grid;grid-template-columns:1fr;gap:0}
+
+  /* info band */
+  .info{background:var(--copper-dark);color:#f3e6d9;padding:56px 24px;margin-top:20px}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:880px;margin:0 auto}
+  .info h3{font-size:1.5rem;font-weight:500;margin-bottom:14px;color:#fff}
+  .info p{font-size:.9rem;line-height:1.8;color:#e6d3c2}
+  .info .hours-row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding:5px 0}
+  .info a{color:#f3e6d9}
+  @media(max-width:640px){.info-grid{grid-template-columns:1fr;gap:32px;text-align:center}.info .hours-row{max-width:280px;margin:0 auto}}
+
+  .cta{display:inline-block;margin-top:16px;border:1px solid #e6d3c2;color:#f3e6d9;
+    text-decoration:none;padding:10px 22px;font-size:.74rem;letter-spacing:.18em;
+    text-transform:uppercase;transition:.2s}
+  .cta:hover{background:#f3e6d9;color:var(--copper-dark)}
+
+  footer{text-align:center;padding:30px 24px;font-size:.74rem;letter-spacing:.08em;color:var(--muted)}
+  footer .dot{margin:0 8px;color:var(--line)}
+</style>
+</head>
+<body>
+
+  <div class="topbar">Now taking reservations for patio season · <a href="tel:5035550148" style="color:inherit;text-decoration:none">(503) 555-0148</a></div>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="brand">The Copper <span>Spoon</span></div>
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#hours">Hours</a></li>
+      </ul>
+      <button class="nav-burger" aria-label="Open navigation" onclick="this.classList.toggle('open');this.closest('nav').querySelector('.nav-mobile').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile">
+      <a href="#menu" onclick="this.closest('.nav-mobile').classList.remove('open');this.closest('nav').querySelector('.nav-burger').classList.remove('open')">Menu</a>
+      <a href="#visit" onclick="this.closest('.nav-mobile').classList.remove('open');this.closest('nav').querySelector('.nav-burger').classList.remove('open')">Visit</a>
+      <a href="#hours" onclick="this.closest('.nav-mobile').classList.remove('open');this.closest('nav').querySelector('.nav-burger').classList.remove('open')">Hours</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="est">Established 2014 · Burnside, Portland</div>
+    <h1>The Copper Spoon</h1>
+    <p class="tag">A neighborhood kitchen &amp; bar</p>
+    <div class="rule">✦</div>
+  </header>
+
+  <main class="wrap menu" id="menu">
+
+    <!-- STARTERS -->
+    <section class="section">
+      <div class="section-head"><h2>To Start</h2><p>Small plates &amp; shares</p></div>
+      <div class="columns">
+        <div class="item">
+          <div><div class="item-name">House Sourdough &amp; Cultured Butter</div>
+            <div class="item-desc">Baked daily, sea salt, whipped honey butter.</div></div>
+          <div class="item-price">$7</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Roasted Beet &amp; Whipped Feta<span class="v" aria-label="Vegetarian">V</span></div>
+            <div class="item-desc">Citrus, pistachio, mint, aged balsamic.</div></div>
+          <div class="item-price">$13</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Crispy Calamari</div>
+            <div class="item-desc">Lemon aioli, charred scallion, chili.</div></div>
+          <div class="item-price">$15</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Soup of the Day</div>
+            <div class="item-desc">Ask your server. Served with sourdough.</div></div>
+          <div class="item-price">$9</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAINS -->
+    <section class="section">
+      <div class="section-head"><h2>Mains</h2><p>From the kitchen</p></div>
+      <div class="columns">
+        <div class="item">
+          <div><div class="item-name">Copper Spoon Burger</div>
+            <div class="item-desc">Dry-aged beef, white cheddar, house pickles, brioche, fries.</div></div>
+          <div class="item-price">$18</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Pan-Roasted Chicken</div>
+            <div class="item-desc">Herb jus, roasted potatoes, charred lemon, greens.</div></div>
+          <div class="item-price">$24</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Seared Salmon</div>
+            <div class="item-desc">Brown butter, capers, fennel, new potatoes.</div></div>
+          <div class="item-price">$27</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Wild Mushroom Risotto<span class="v" aria-label="Vegetarian">V</span></div>
+            <div class="item-desc">Parmesan, truffle oil, thyme, soft herbs.</div></div>
+          <div class="item-price">$21</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Braised Short Rib</div>
+            <div class="item-desc">Red wine reduction, creamy polenta, gremolata.</div></div>
+          <div class="item-price">$29</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Garden Bowl<span class="v" aria-label="Vegan">VG</span></div>
+            <div class="item-desc">Farro, roasted seasonal veg, tahini, seeds.</div></div>
+          <div class="item-price">$17</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDES -->
+    <section class="section">
+      <div class="section-head"><h2>Sides</h2><p>A little extra</p></div>
+      <div class="columns">
+        <div class="item">
+          <div><div class="item-name">Hand-Cut Fries</div></div><div class="item-price">$6</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Garlic Greens<span class="v" aria-label="Vegan">VG</span></div></div><div class="item-price">$7</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Mac &amp; Three Cheese</div></div><div class="item-price">$8</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">House Side Salad<span class="v" aria-label="Vegetarian">V</span></div></div><div class="item-price">$6</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESSERT -->
+    <section class="section">
+      <div class="section-head"><h2>Sweets</h2><p>To finish</p></div>
+      <div class="columns">
+        <div class="item">
+          <div><div class="item-name">Warm Chocolate Tart</div>
+            <div class="item-desc">Sea salt, crème fraîche.</div></div>
+          <div class="item-price">$10</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Seasonal Fruit Crumble</div>
+            <div class="item-desc">Oat streusel, vanilla bean ice cream.</div></div>
+          <div class="item-price">$9</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Affogato</div>
+            <div class="item-desc">Espresso poured over vanilla gelato.</div></div>
+          <div class="item-price">$7</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRINKS -->
+    <section class="section">
+      <div class="section-head"><h2>Drinks</h2><p>Wine, beer &amp; spirits</p></div>
+      <div class="columns">
+        <div class="item">
+          <div><div class="item-name">House Red / White</div>
+            <div class="item-desc">By the glass.</div></div>
+          <div class="item-price">$9</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Draft Beer</div>
+            <div class="item-desc">Ask for today's rotating taps.</div></div>
+          <div class="item-price">$7</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Old Fashioned</div>
+            <div class="item-desc">Bourbon, demerara, bitters, orange.</div></div>
+          <div class="item-price">$13</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Spoonful Spritz</div>
+            <div class="item-desc">Aperol, prosecco, soda, fresh orange.</div></div>
+          <div class="item-price">$12</div>
+        </div>
+        <div class="item">
+          <div><div class="item-name">Coffee / Tea</div></div>
+          <div class="item-price">$4</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INFO -->
+  <section class="info" id="visit">
+    <div class="info-grid">
+      <div id="hours">
+        <h3>Hours</h3>
+        <div class="hours-row"><span>Mon – Thu</span><span>5pm – 10pm</span></div>
+        <div class="hours-row"><span>Fri – Sat</span><span>5pm – 11pm</span></div>
+        <div class="hours-row"><span>Sunday</span><span>10am – 9pm</span></div>
+        <div class="hours-row"><span>Brunch (Sun)</span><span>10am – 2pm</span></div>
+      </div>
+      <div>
+        <h3>Find Us</h3>
+        <p>1428 East Burnside St.<br>Portland, OR 97214</p>
+        <p><a href="tel:5035550148" style="color:inherit">(503) 555-0148</a><br><a href="mailto:hello@copperspoonpdx.com" style="color:inherit">hello@copperspoonpdx.com</a></p>
+      </div>
+      <div>
+        <h3>Reservations</h3>
+        <p>Walk-ins always welcome. Book ahead for parties of six or more.</p>
+        <a class="cta" href="mailto:hello@copperspoonpdx.com">Book a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    The Copper Spoon
+    <span class="dot">·</span> @copperspoonpdx
+    <span class="dot">·</span> V Vegetarian · VG Vegan
+    <span class="dot">·</span> © 2026
+  </footer>
+
+</body>
+</html>
